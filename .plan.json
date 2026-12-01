@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Die Sängerinnen und Sänger des Kammerchors öffnen alle denselben öffentlichen Link, tragen ihren Namen und ihre Stimmlage ein und antworten bei jedem Stück der Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück, wie viele mit Ja gestimmt haben, aber nicht wer. Die Stückliste pflegt der Chor selbst, und die Seite zeigt immer den aktuellen Stand der Tabelle. Alle Beschriftungen auf der Seite sind deutsch.",
+    "outside_users": [
+      {
+        "who": "Sängerinnen und Sänger (Mitglieder)",
+        "does": "tragen Namen und Stimmlage ein und antworten je Stück mit Ja, Nein oder Wenn nötig; sehen je Stück die Zahl der Ja-Stimmen"
+      }
+    ],
+    "roles": [
+      "Chorleitung / Vorstand pflegt die Stückliste und wertet die Abstimmung aus",
+      "Sängerinnen und Sänger stimmen ohne Login ab"
+    ],
+    "main_tasks": [
+      "Stückliste pflegen",
+      "Abstimmung über öffentliche Seite entgegennehmen",
+      "Ja-Stimmen je Stück auswerten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Chorleitung / Vorstand",
+        "role": "datenverarbeitung",
+        "apps": [
+          "stueckliste",
+          "saengerinnen_und_saenger",
+          "abstimmung"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "repertoire-abstimmen",
+      "purpose": "Alle Sängerinnen und Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück der aktuellen Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück die Zahl der Ja-Stimmen, aber nie wer abgestimmt hat. Alle Beschriftungen sind deutsch.",
+      "designed": false,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "stueckliste",
+          "columns": [
+            "titel",
+            "komponist",
+            "epoche",
+            "schwierigkeit"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "abstimmung",
+          "columns": [
+            "stueck",
+            "antwort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "antwort",
+                "op": "eq",
+                "value": "ja"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "saengerinnen_und_saenger",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "stimmlage": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": []
+        },
+        {
+          "entity": "abstimmung",
+          "fields": {
+            "saenger": "picked",
+            "stueck": "picked",
+            "antwort": "user"
+          },
+          "fixed": {},
+          "multiple": true,
+          "show_when": [],
+          "previews": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `repertoire-abstimmen`\nAlle Sängerinnen und Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück der aktuellen Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück die Zahl der Ja-Stimmen, aber nie wer abgestimmt hat. Alle Beschriftungen sind deutsch.\n\n## Lists (declare exactly these in the surface)\n- `stueckliste`: columns `titel`, `komponist`, `epoche`, `schwierigkeit`\n- `abstimmung`: columns `stueck`, `antwort`, filter {\"mode\": \"all\", \"conditions\": [{\"field\": \"antwort\", \"op\": \"eq\", \"value\": \"ja\"}]}\n\n## Creates (declare exactly these in the surface)\n- `saengerinnen_und_saenger`: visitor fields `vorname`, `nachname`, `stimmlage`\n- `abstimmung`: visitor fields `saenger`, `stueck`, `antwort`\n\n## One row per submission, one winner\n- `abstimmung`: ONE row per SUBMISSION — one send creates one record per option, so the row is neither the record (EF-46: nine rows for three people) nor the typed name (EF-43: two people with the same name became one row). The group key is the page's own device field; without one, the same name within a few seconds of `createdAt` is one send. Use the layer: `submissionsOf(abstimmung, { names: [] })` from `@/lib/journey` — `s.label` carries a time suffix when another send has the same name, `s.records` are the answers, and every stored record counts once in the sums (the smoke serves two sends: two records one second apart with the same key, one more of the same name two days earlier — it expects two rows).\n- A „most popular“/„best“ mark is exactly ONE option: `topOne(items, [most yes, then most maybe], earliest date)` from `@/lib/journey`, compared by id — never `count === Math.max(...)` (EF-44: a tie marked two dates).\n- Every button a thumb presses (a vote cell, a chip) is at least 44 px high: `min-h-11` (K8).\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "doppelte-stimme-entfernen",
+      "purpose": "Läuft beim Anlegen einer Stimme. Gibt es schon eine ältere Stimme derselben Sängerin oder desselben Sängers zum selben Stück mit derselben Antwort, wird die neuere gelöscht, damit die Ja-Zahl nicht doppelt zählt. Die frühere Stimme bleibt immer bestehen. Unterscheidet sich die Antwort, bleibt alles unverändert."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Stückliste selbst pflegen (Titel, Komponist, Epoche, Schwierigkeit)",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Ergebnisse je Stück auswerten",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Anzahl Ja-Stimmen je Stück",
+      "Anzahl abgegebener Stimmen und Sängerinnen und Sänger",
+      "Stücke ohne Stimmen"
+    ],
+    "hints": [
+      "Verteilung der Antworten je Stück über die Listenansicht der Abstimmung"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "pages": {
+    "en": {
+      "Abgegebene Stimmen": "Votes cast",
+      "Abstimmende": "Voters",
+      "Abstimmungslink teilen": "Share voting link",
+      "Ja-Stimmen": "Yes votes",
+      "Ja-Stimmen je Stück": "Yes votes per piece",
+      "Lege die ersten Stücke für die Abstimmung an.": "Create the first pieces for the vote.",
+      "Noch keine Ja-Stimmen abgegeben.": "No yes votes cast yet.",
+      "Noch keine Ja-Stimmen — {0} wartet auf Antworten.": "No yes votes yet — {0} is waiting for responses.",
+      "QR-Code zur Abstimmung": "QR code for voting",
+      "Stück": "Piece",
+      "Stück hinzufügen": "Add piece",
+      "Stücke ohne Stimmen": "Pieces without votes",
+      "Vorne liegt „{0}“ mit {1} Ja-Stimmen.": "\"{0}\" is in the lead with {1} yes votes.",
+      "Zu jedem Stück liegen Stimmen vor.": "Every piece has votes.",
+      "{0} Sängerinnen und Sänger im Chor — alle nutzen denselben Link.": "{0} singers in the choir — everyone uses the same link.",
+      "{0} von {1} Abstimmenden": "{0} of {1} voters"
+    }
+  },
+  "v": 1
+}

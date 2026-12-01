@@ -1,0 +1,14 @@
+{
+  "StuecklisteDialog.tsx": {
+    "titel": "z. B. Messe in h-Moll",
+    "komponist": "z. B. J. S. Bach"
+  },
+  "SaengerinnenUndSaengerDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller"
+  },
+  "AbstimmungDialog.tsx": {
+    "saenger": "Wer stimmt ab?",
+    "stueck": "Welches Stück?"
+  }
+}
