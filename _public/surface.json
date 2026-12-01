@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "repertoire-abstimmen",
+      "component": "RepertoireAbstimmen",
+      "title": "Repertoire abstimmen",
+      "endpoints": [
+        {
+          "entity": "stueckliste",
+          "op": "list",
+          "fields": [
+            "titel",
+            "komponist",
+            "epoche",
+            "schwierigkeit"
+          ],
+          "max_records": 500
+        },
+        {
+          "entity": "abstimmung",
+          "op": "list",
+          "fields": [
+            "stueck",
+            "antwort"
+          ],
+          "scope": "r.v_antwort == 'ja'",
+          "scope_description": "zeigt nur Stimmen mit der Antwort Ja, ohne Namen",
+          "max_records": 500
+        },
+        {
+          "entity": "saengerinnen_und_saenger",
+          "op": "create",
+          "fields": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ]
+        },
+        {
+          "entity": "abstimmung",
+          "op": "create",
+          "fields": [
+            "saenger",
+            "stueck",
+            "antwort"
+          ]
+        }
+      ]
+    }
+  ]
+}
